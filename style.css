@@ -1,0 +1,107 @@
+/* ===== Google Fonts ve Simgeler ===== */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+body {
+    background-color: #f9f9f9;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ===== Editoryal Tipografi ===== */
+.editorial-title {
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+}
+
+/* ===== Hayalet Sınır (Ghost Border) ===== */
+.ghost-border {
+    border-bottom: 2px solid rgba(0, 0, 0, 0.15);
+    transition: border-bottom-color 0.2s ease, background-color 0.3s ease;
+}
+
+.ghost-border:focus-within {
+    border-bottom: 2px solid #000000;
+}
+
+.highlight-pulse {
+    animation: highlightBorder 1.5s ease-out;
+}
+
+@keyframes highlightBorder {
+    0% { border-bottom-color: #000000; background-color: rgba(0,0,0,0.03); }
+    100% { border-bottom-color: rgba(0, 0, 0, 0.15); background-color: transparent; }
+}
+
+/* ===== Hata Mesajı ===== */
+#error-msg {
+    transform: translateY(-5px);
+}
+#error-msg.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== QR Animasyonları ve Görüntüleme ===== */
+#placeholder-content {
+    transition: opacity 0.3s ease;
+}
+
+/* Script'in eklediği show/visible class'ları */
+.show #placeholder-content {
+    display: none;
+}
+
+#canvas-inner-wrapper canvas, #canvas-inner-wrapper img {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 320px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+#url-label.show {
+    opacity: 1;
+}
+
+#download-hint.show {
+    opacity: 1;
+}
+
+/* Scroll Reveal Animations */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+
+/* Klasik gölge efekti */
+.shadow-ambient {
+    box-shadow: 0 24px 48px -12px rgba(26, 28, 28, 0.08);
+}
+
+/* ===== Girdi Oku Animasyonu ===== */
+@keyframes bounceHorizontal {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-6px); text-shadow: 0 0 8px rgba(0,0,0,0.2); }
+}
+
+.input-arrow {
+    animation: bounceHorizontal 1.8s infinite ease-in-out;
+}
+
+/* Kullanıcı tıklayıp metin girmeye başladığında veya odaktayken oku gizle */
+#url-input:focus + .input-arrow,
+#url-input:not(:placeholder-shown) + .input-arrow {
+    opacity: 0;
+}
